@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Response Refinement Tool</title>
+<meta name="claude:search" content="A corporate-style writing tool for BPO and call-centre agents, created by QA Nafi. Paste a rough sentence, pick English or Bengali and a warmth level, and get a polished, professional, empathetic live-chat reply to copy. Similar to a customer-service reply rewriter.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#eef1f6;--panel:#fff;--tx:#172033;--mut:#64748b;--bd:#dde3ec;--nav:#0f2347;--ac:#1d4ed8;--achv:#1e40af;--acx:#fff;--soft:#eff4ff;--shadow:0 1px 2px rgba(15,35,71,.06),0 10px 30px rgba(15,35,71,.08);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{color-scheme:light;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.55 "Segoe UI",system-ui,-apple-system,Roboto,"Noto Sans Bengali",Arial,sans-serif}
+.nav{background:var(--nav);color:#fff}
+.nav .in{max-width:980px;margin:0 auto;padding:18px 18px 56px;display:flex;align-items:center;gap:12px}
+.logo{width:38px;height:38px;border-radius:10px;background:var(--ac);display:grid;place-items:center;font-weight:700;font-size:15px;flex:none}
+.nav h1{font-size:18px;font-weight:600;margin:0;line-height:1.2}
+.nav p{margin:2px 0 0;font-size:13px;opacity:.7}
+main{max-width:980px;margin:-40px auto 0;padding:0 14px 28px}
+.card{background:var(--panel);border:1px solid var(--bd);border-radius:12px;box-shadow:var(--shadow);margin-bottom:16px;overflow:hidden}
+.pb{padding:18px}
+.lab{display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.07em;margin-bottom:8px}
+.lab small{text-transform:none;letter-spacing:0;font-weight:400}
+textarea{width:100%;min-height:128px;resize:vertical;font:inherit;font-size:16px;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:12px 14px;outline:0;transition:border-color .15s,box-shadow .15s}
+textarea:focus{border-color:var(--ac);box-shadow:0 0 0 3px rgba(29,78,216,.15);background:var(--panel)}
+.opts{display:flex;flex-wrap:wrap;gap:18px 28px;margin-top:16px}
+.seg{display:inline-flex;background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:3px;gap:2px}
+.seg button{font:inherit;font-size:14px;font-weight:500;color:var(--mut);background:transparent;border:0;border-radius:6px;padding:7px 14px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--panel);color:var(--ac);font-weight:600;box-shadow:0 1px 2px rgba(15,35,71,.18)}
+.go{font:inherit;font-size:15px;font-weight:600;width:100%;margin-top:20px;padding:13px;border:0;border-radius:8px;background:var(--ac);color:var(--acx);cursor:pointer;transition:background .15s}
+.go:hover:not(:disabled){background:var(--achv)}
+.go:disabled{opacity:.6;cursor:default}
+.rh{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;border-bottom:1px solid var(--bd);font-size:12px;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.07em}
+.rh button{font:inherit;font-size:13px;text-transform:none;letter-spacing:0;font-weight:600;color:var(--ac);background:var(--soft);border:0;border-radius:6px;padding:6px 12px;cursor:pointer}
+.rh button:disabled{opacity:.5}
+.out{font-size:16.5px;line-height:1.7;white-space:pre-wrap;min-height:44px}
+.again{font:inherit;font-size:14px;font-weight:600;color:var(--tx);background:transparent;border:1px solid var(--bd);border-radius:8px;padding:9px 16px;cursor:pointer;margin-top:14px}
+.again:disabled{opacity:.5}
+.err{color:#b42318;font-size:14px;margin:0 0 14px}
+.grid{display:grid;gap:16px;max-width:660px;margin:0 auto}
+@media(min-width:900px){.grid:has(#res:not([hidden])){grid-template-columns:1fr 1fr;align-items:start;max-width:none}}
+.card{margin-bottom:0}
+.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;max-width:660px;margin:22px auto 0;padding-top:12px;border-top:1px solid var(--bd);color:var(--mut);font-size:12px}
+.foot span:last-child{font-weight:600;letter-spacing:.02em}
+.dots::after{content:"";display:inline-block;width:1.2em;animation:d 1s steps(4) infinite;text-align:left}
+@keyframes d{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
+</style>
+</head>
+<body>
+<div class="nav"><div class="in">
+<div class="logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 12.2l2.4 2.3 4.6-4.7"/></svg></div>
+<div><h1>Response Refinement Tool</h1><p>Professional, empathetic live-chat replies</p></div>
+</div></div>
+<main>
+<p class="err" id="err" style="max-width:660px;margin:0 auto 14px"></p>
+<div class="grid">
+<div class="card"><div class="pb">
+<div class="lab">Your sentence <small id="cnt">0 / 600</small></div>
+<textarea id="inp" maxlength="600" placeholder=""></textarea>
+<div class="opts">
+<div><div class="lab">Customer</div><div class="seg" id="cust"></div></div>
+<div><div class="lab">Length</div><div class="seg" id="len"></div></div>
+<div><div class="lab">Output language</div><div class="seg" id="lang"></div></div>
+<div><div class="lab">Warmth</div><div class="seg" id="emp"></div></div>
+</div>
+<button class="go" id="go">Rewrite</button>
+</div></div>
+
+<div class="card" id="res" hidden>
+<div class="rh">Refined response <button id="copy">Copy</button></div>
+<div class="pb"><div class="out" id="out"></div>
+<button class="again" id="again">Regenerate</button></div>
+</div>
+
+</div>
+<footer class="foot"><span>Do not enter customer personal data (names, account or card numbers).</span><span>QA Nafi</span></footer>
+</main>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var S={cust:"None",lang:"English",emp:"Balanced",len:"Short"};
+var OPT={cust:[["Sir","Sir"],["Madam","Madam"],["None","None"]],len:[["Short","Short"],["Medium","Medium"],["Large","Large"]],lang:[["English","English"],["Bengali","বাংলা"]],emp:[["Balanced","Balanced"],["Warm","Warm"],["Very warm","Very warm"]]};
+Object.keys(OPT).forEach(function(k){
+  var el=$(k);
+  OPT[k].forEach(function(o){
+    var b=document.createElement("button");b.type="button";b.textContent=o[1];
+    b.setAttribute("aria-pressed",S[k]===o[0]?"true":"false");
+    b.onclick=function(){S[k]=o[0];[].forEach.call(el.children,function(c){c.setAttribute("aria-pressed",c===b?"true":"false")})};
+    el.appendChild(b);
+  });
+});
+var sample=null,busy=false,last="";
+if(window.claude&&claude.use){claude.use("sample").then(function(s){sample=s;if(!s)$("err").textContent="AI is not available in this view. Open the artifact link in Claude to use it."}).catch(function(){})}
+$("inp").oninput=function(){$("cnt").textContent=$("inp").value.length+" / 600"};
+function lock(v){$("go").disabled=v;$("again").disabled=v;$("copy").disabled=v}
+var WARM={"Balanced":"Balanced: professional and courteous with light, natural empathy.","Warm":"Warm: noticeably caring and reassuring, with a sincere acknowledgement of the customer\u2019s feelings.","Very warm":"Very warm: deeply empathetic and personal, strongly reassuring, while staying professional and concise."};
+function run(vary){
+  var t=$("inp").value.trim();
+  if(!t||busy)return;
+  if(!sample){$("err").textContent="AI is not available in this view.";return}
+  busy=true;lock(true);$("err").textContent="";
+  $("res").hidden=false;var o=$("out");o.innerHTML='<span class="dots">Refining</span>';
+  var LEN={"Short":"Short: one to two concise sentences.","Medium":"Medium: three to four sentences.","Large":"Large: a fuller, detailed reply of a short paragraph or two, still well organised."};
+  var p="You are a senior BPO / call-centre quality coach. Rewrite the agent\u2019s rough sentence so it is clear, well organised, professional and genuinely empathetic.\n\nRules:\n- Keep the exact meaning and facts. Never invent policies, timelines, refunds or promises that are not in the sentence.\n- Keep the type of message and the exact action the agent mentions. If the agent is asking a question, verifying or confirming something, the output must ask or confirm exactly that, nothing more. Never turn it into an offer or an action the agent did not say (such as activating, starting, changing, processing or resolving something). Keep numbers, dates and names exactly as written. Keep acronyms, product and brand names (for example GPFI) exactly as written in English letters, never transliterate them.\n- Never translate or copy the sentence word for word. Always write a polished reply that reads like a real customer-service message at the chosen warmth level: sincere and natural, with a courteous touch where it fits. When the message explains a problem, deduction, delay or anything inconvenient for the customer, clearly show empathy: acknowledge the inconvenience or concern and express sincere regret, without blaming anyone. Add a reassurance or an invitation to reach out again only where it fits, without adding new facts or promises. Never thank the customer unless the agent’s sentence itself says thanks. Warm and Very warm must be clearly noticeable. Do not put the reply in quotation marks.\n- Acknowledge the customer\u2019s feeling first where it fits, then give the information, then a clear next step if one is implied.\n- Natural, warm, human tone. No robotic filler, no over-apologising, no blame.\n- If the output is Bengali, the agent always speaks as the team: always use আমরা (we) and never আমি (I), and use আমাদের instead of আমার.\n- Customer to address: "+S.cust+". If Sir or Madam, address the customer that way in the output (Sir or Madam in English, স্যার or ম্যাডাম in Bengali), naturally and professionally, usually once where it fits best and never overdone. If None, do not address the customer unless the agent wrote ভাই, আপু, sir or madam (any spelling), in which case use Sir for bhai or sir and Madam for apu or madam. Never write Sir/Madam together with a slash, and never use ভাই, আপু, brother or sister in the output.\n- In Bengali output never use the word সাহায্য; use সহযোগিতা or সহায়তা instead.\n- Context: telecom customer care. EB means Emergency Balance (a balance loan).\n- Channel: live chat\n- Length: "+LEN[S.len]+"\n- Warmth level: "+WARM[S.emp]+"\n- Output language: "+(S.lang==="Bengali"?"Bengali (\u09ac\u09be\u0982\u09b2\u09be), natural, polite and professional (\u0986\u09aa\u09a8\u09bf form)":"English")+"\n"+(vary?"- Use clearly different wording from this previous version: "+last+"\n":"")+"\nReturn ONLY the rewritten text, with no quotes, labels or explanation.\n\nAgent\u2019s sentence:\n"+t;
+  sample(p,{cache:false,onText:function(r){if(r&&r.text&&r.text!=="Thinking...")o.textContent=r.text}}).then(function(r){
+    last=(r&&r.text||"").trim();o.textContent=last;
+  }).catch(function(e){
+    o.textContent="";$("res").hidden=true;
+    $("err").textContent=(e&&e.code==="rate_limited")?"Too many requests. Please wait a moment.":(e&&e.code==="not_granted")?"Permission for AI use was not given.":"Something went wrong. Please try again.";
+  }).then(function(){busy=false;lock(false)});
+}
+$("go").onclick=function(){run(false)};
+$("again").onclick=function(){run(true)};
+function done(){$("copy").textContent="Copied";setTimeout(function(){$("copy").textContent="Copy"},1500)}
+function fb(v){var a=document.createElement("textarea");a.value=v;document.body.appendChild(a);a.select();try{document.execCommand("copy");done()}catch(e){}document.body.removeChild(a)}
+$("copy").onclick=function(){var v=$("out").textContent;try{navigator.clipboard.writeText(v).then(done,function(){fb(v)})}catch(e){fb(v)}};
+})();
+</script>
+</body>
+</html>
